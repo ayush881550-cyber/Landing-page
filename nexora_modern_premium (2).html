@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora | Community operating system</title>
+<meta name="claude:search" content="Landing page for Nexora, a community operating system for cohorts, mentors and developers. Shows a sunset-coloured hero, an animated demo dashboard with a phone mockup, feature cards and a terminal example. Similar to a SaaS or edtech startup homepage.">
+
+<meta name="description" content="One connected platform for communities, developers and the next generation of talent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='15' cy='20' r='11' fill='%23101836'/%3E%3Ccircle cx='25' cy='20' r='11' fill='%23ff5a4a' fill-opacity='.9'/%3E%3Ccircle cx='20' cy='20' r='3.2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#111827;--coral:#6366f1;--orange:#a78bfa;--amber:#38bdf8;--sky:#38bdf8;--page:#f8fafc;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--page);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:Sora,'DM Sans',sans-serif;letter-spacing:-.03em;line-height:1.05}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1140px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:999px;font:600 1rem 'DM Sans';border:2px solid var(--navy);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 -2px rgba(16,24,54,.25)}
+.btn-dark{background:var(--navy);color:#fff}.btn-light{background:#fff;color:var(--navy)}
+
+/* floating nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1100px,94%);z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:999px;padding:.55rem .6rem .55rem 1.2rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 30px -12px rgba(16,24,54,.35)}
+.logo{display:flex;align-items:center;gap:.5rem;font-size:1.35rem;font-weight:800}
+.links{display:flex;gap:1.8rem;font-weight:500;color:var(--muted)}.links a:hover{color:var(--navy)}
+.nav-r{display:flex;align-items:center;gap:.6rem}
+.nav-r .signin{padding:.5rem 1rem;font-weight:600}
+.nav-r .btn{padding:.6rem 1.2rem}
+.burger{display:none;border:0;background:none;font-size:1.5rem;cursor:pointer;color:var(--navy)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#111827 0%,#3730a3 55%,#6366f1 100%);padding:150px 0 0;text-align:center;position:relative;border-radius:0 0 56px 56px}
+.hero:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 15% 25%,rgba(255,255,255,.12),transparent 35%),radial-gradient(circle at 88% 70%,rgba(167,139,250,.22),transparent 40%);pointer-events:none}
+.hero .wrap{position:relative}
+.kicker{display:inline-block;background:rgba(255,255,255,.85);border-radius:999px;padding:.35rem 1.1rem;font-weight:600;font-size:.95rem}
+h1{font-size:clamp(2.8rem,7.4vw,6.2rem);font-weight:800;margin:1.4rem 0 1.2rem}
+h1 span{color:#fff;display:block}
+.lead{font-size:1.25rem;max-width:36ch;margin:0 auto 2rem;color:#2a2340}
+.cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.trio{display:flex;justify-content:center;gap:2.4rem;flex-wrap:wrap;margin-top:2.2rem;text-align:left}
+.trio div{border-left:3px solid var(--navy);padding-left:.8rem}.trio b{display:block;line-height:1.2}.trio small{color:#3a2f3f}
+
+/* mockup */
+.stage{position:relative;width:min(1000px,100%);margin:3rem auto -130px}
+.dash{background:#fff;border-radius:24px;padding:1.2rem 1.4rem 1.3rem;text-align:left;box-shadow:0 40px 80px -30px rgba(16,24,54,.6);position:relative}
+.bar{display:flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+.bar i{width:11px;height:11px;border-radius:50%}.bar i:nth-child(1){background:var(--coral)}.bar i:nth-child(2){background:var(--sky)}.bar i:nth-child(3){background:var(--sky)}
+.bar em{font-style:normal;margin-left:.6rem;flex:1}
+.tag{background:var(--navy);color:#fff;padding:.18rem .7rem;border-radius:999px;font-size:.75rem;font-weight:600}
+.chip{position:absolute;top:-20px;left:2rem;background:var(--navy);color:#fff;padding:.5rem 1rem;border-radius:999px;font-size:.88rem;font-weight:500}
+.chip:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:.5rem}
+.ov{display:flex;justify-content:space-between;align-items:end;margin-bottom:1rem}.ov small{color:var(--muted)}.ov h3{font-size:1.5rem}
+.pill{background:var(--page);border-radius:999px;padding:.35rem .9rem;font-size:.88rem;font-weight:600}
+.main{display:grid;grid-template-columns:1.05fr 1fr;gap:.9rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;grid-column:1/-1}
+.tile{border-radius:16px;padding:.8rem .9rem}
+.tile:nth-child(1){background:#eef2ff}.tile:nth-child(2){background:#f3e8ff}.tile:nth-child(3){background:#e0f2fe}
+.tile small{color:var(--muted);font-size:.8rem}.tile strong{display:block;font-family:Sora;font-size:1.7rem}.tile span{font-size:.78rem;font-weight:600}
+.box{background:var(--page);border-radius:16px;padding:.9rem}
+.box h4{font-size:.88rem;font-weight:600;display:flex;justify-content:space-between;margin-bottom:.6rem}.box h4 small{color:var(--muted);font-weight:400}
+.bars{display:flex;align-items:end;gap:.5rem;height:100px}
+.bars div{flex:1;border-radius:8px 8px 3px 3px;background:var(--sky);height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.bars div:nth-child(n+6){background:var(--coral)}
+.days{display:flex;gap:.5rem;font-size:.7rem;color:var(--muted);margin-top:.3rem}.days span{flex:1;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.grid i{aspect-ratio:2/1;border-radius:4px;background:#dfe5f1;transition:background .6s}.grid i.l2{background:var(--sky)}.grid i.l3{background:var(--coral)}
+.prog{height:8px;border-radius:8px;background:#dfe5f1;margin-top:.5rem;overflow:hidden}.prog b{display:block;height:100%;width:0;background:var(--navy);transition:width 1.2s .3s}
+.feed{margin-top:.8rem;font-size:.84rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem}
+
+.phone{position:absolute;right:-22px;bottom:-84px;width:232px;background:#fff;border:7px solid var(--navy);border-radius:32px;padding:1rem;text-align:left;box-shadow:0 30px 50px -18px rgba(16,24,54,.55)}
+.ph-top{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.me{display:flex;justify-content:space-between;align-items:center;margin:.7rem 0}.me b{display:block;font-size:.95rem}.me small{color:var(--muted)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.solve{display:flex;gap:.7rem;align-items:center;background:var(--page);border-radius:14px;padding:.6rem}
+.ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--coral) 79%,#e2e8f0 0);display:grid;place-items:center;font-size:.72rem;font-weight:700;flex:none;position:relative}
+.ring:before{content:"";position:absolute;inset:5px;background:var(--page);border-radius:50%}.ring span{position:relative}
+.solve b{font-size:.9rem;display:block}.solve small{color:var(--coral);font-weight:600;font-size:.75rem}
+.next{margin:.7rem 0;font-size:.8rem;color:var(--muted)}.next b{display:block;color:var(--navy);font-size:.88rem}
+.sub{width:100%;justify-content:center;padding:.65rem;font-size:.85rem}
+
+/* sections */
+section{padding:100px 0}
+.first{padding-top:220px}
+h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:800;max-width:18ch}
+.sub-h{color:var(--muted);max-width:52ch;margin-top:1rem;font-size:1.1rem}
+.bento{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto;gap:1.2rem;margin-top:3rem}
+.b{border-radius:28px;padding:2rem}
+.b small{font-weight:600;opacity:.8}.b h3{font-size:1.8rem;margin:.3rem 0 .8rem}
+.b1{grid-row:span 2;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
+.b2{background:#fff;border:1px solid var(--line)}.b2 p,.b3 p{color:var(--muted)}
+.b3{background:linear-gradient(135deg,#e0e7ff,#f5f3ff)}
+.b1 p{color:#c9d0ea}
+.spark{width:100%;height:90px;margin-top:1rem}
+
+/* added sections matching screenshots with same light/indigo theme */
+.center-head{text-align:center}
+.center-head h2,.center-head .sub-h{margin-inline:auto;max-width:26ch}
+.center-head .sub-h{max-width:56ch}
+.eyebrow{display:inline-block;background:#eef2ff;color:var(--coral);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .95rem;border-radius:999px;margin-bottom:1rem}
+.eyebrow-plain{display:inline-block;color:var(--coral);font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem}
+.head-accent{color:var(--coral)}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.8rem}
+.feat-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:1.7rem;transition:transform .2s,border-color .2s,box-shadow .2s}
+.feat-card:hover{transform:translateY(-4px);border-color:var(--coral);box-shadow:0 20px 35px -20px rgba(99,102,241,.28)}
+.ico{width:44px;height:44px;border-radius:14px;background:#eef2ff;color:var(--coral);display:grid;place-items:center;margin-bottom:1.1rem}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat-card h3{font-size:1.18rem;margin-bottom:.5rem;color:var(--navy)}
+.feat-card p{color:var(--muted);font-size:.96rem;line-height:1.55}
+
+.integrations{padding:70px 0}
+.plat-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem;margin-top:2rem}
+.plat-pill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75rem 1.35rem;font-weight:600;color:var(--navy);font-size:.96rem;transition:transform .15s,border-color .15s,color .15s}
+.plat-pill:hover{transform:translateY(-2px);border-color:var(--coral);color:var(--coral)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3.2rem;counter-reset:s;position:relative}
+.steps:before{content:"";position:absolute;top:24px;left:6%;right:6%;border-top:3px dashed #cdd5e6}
+.steps div{counter-increment:s;position:relative}
+.steps div:before{content:counter(s);display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--navy);color:#fff;font:700 1.2rem Sora;margin-bottom:1rem}
+.steps div:nth-child(2):before{background:var(--coral)}.steps div:nth-child(3):before{background:var(--orange)}.steps div:nth-child(4):before{background:var(--sky);color:var(--navy)}
+.steps h3{font-size:1.2rem;margin-bottom:.3rem}.steps p{color:var(--muted);font-size:.97rem}
+.dev{background:var(--navy);color:#fff;border-radius:56px;margin:0 2%}
+.dev .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.dev .sub-h{color:#c9d0ea}
+pre{background:#0a1028;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:1.5rem;font:500 .95rem/1.9 ui-monospace,Menlo,Consolas,monospace;color:#dbe2ff;overflow-x:auto}
+pre .ok{color:var(--amber)}pre .hl{color:var(--coral)}
+.final .card{background:linear-gradient(135deg,#111827,#4f46e5 58%,#a78bfa);border-radius:40px;padding:4rem 2rem;text-align:center}
+.final h2{margin-inline:auto}.final .sub-h{margin-inline:auto;color:#2a2340}.final .cta{margin-top:2rem}
+footer{padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}footer nav{display:flex;gap:1.5rem}
+
+@media(max-width:960px){
+ .links,.nav-r .signin{display:none}.burger{display:block}
+ .links.open{display:flex;flex-direction:column;position:absolute;top:62px;left:0;right:0;background:#fff;border-radius:24px;padding:1.2rem 1.5rem;gap:1rem;box-shadow:0 16px 30px -12px rgba(16,24,54,.35)}
+ .stage{margin-bottom:0}.phone{position:static;margin:1.2rem auto 0;width:240px}
+ .hero{padding-bottom:2.5rem}.first{padding-top:90px}
+ .main,.bento,.dev .wrap,.card-grid{grid-template-columns:1fr}.b1{grid-row:auto}
+ .steps{grid-template-columns:1fr 1fr}.steps:before{display:none}.dev{border-radius:32px}
+}
+@media(max-width:560px){.tiles,.steps{grid-template-columns:1fr}.trio{gap:1.2rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+ <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11" fill="#111827"/><circle cx="25" cy="20" r="11" fill="#6366f1" fill-opacity=".9"/><circle cx="20" cy="20" r="3.2" fill="#fff"/></svg>nexora</a>
+ <nav class="links" id="links" aria-label="Main"><a href="#platform">Platform</a><a href="#communities">Communities</a><a href="#integrations">Integrations</a><a href="#features">Features</a><a href="#developers">Developers</a><a href="#resources">Resources</a></nav>
+ <div class="nav-r"><a class="signin" href="#resources">Sign In</a><a class="btn btn-dark" href="#resources">Get Started</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button></div>
+</header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <p class="kicker">Community operating system</p>
+ <h1>Build together.<span>Grow beyond.</span></h1>
+ <p class="lead">One connected platform for communities, developers and the next generation of talent.</p>
+ <div class="cta"><a class="btn btn-dark" href="#resources">Get Started &rarr;</a><a class="btn btn-light" href="#platform">Explore Platform</a></div>
+ <div class="trio"><div><b>Cohorts</b><small>Structured tracks</small></div><div><b>Mentorship</b><small>Guided reviews</small></div><div><b>Telemetry</b><small>Coding growth</small></div></div>
+
+ <div class="stage" aria-label="Demo dashboard">
+  <div class="dash">
+   <div class="chip">+18.4% weekly solve velocity</div>
+   <div class="bar"><i></i><i></i><i></i><em>workspace / systems-spring-26</em><span class="tag">Demo view</span></div>
+   <div class="ov"><div><small>Cohort overview</small><h3>Systems &amp; DSA &rsquo;26</h3></div><span class="pill">460 students</span></div>
+   <div class="main">
+    <div class="tiles">
+     <div class="tile"><small>Active rate</small><strong><span data-count="86.4" data-dec="1">0</span>%</strong><span>+4.2% wk</span></div>
+     <div class="tile"><small>Solved / Wk</small><strong data-count="1821">0</strong><span>Target met</span></div>
+     <div class="tile"><small>Mentor Labs</small><strong><span data-count="12">0</span> Live</strong><span>94% attend</span></div>
+    </div>
+    <div class="box"><h4>Weekly Coding Activity <small>Mon-Sun</small></h4>
+     <div class="bars" id="bars"><div data-h="38"></div><div data-h="58"></div><div data-h="44"></div><div data-h="72"></div><div data-h="52"></div><div data-h="92"></div><div data-h="80"></div></div>
+     <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div></div>
+    <div class="box"><h4>Activity Pulse</h4><div class="grid" id="grid"></div>
+     <h4 style="margin-top:1rem">Module 5 Lab <small>85%</small></h4><div class="prog"><b id="prog" data-w="85"></b></div></div>
+   </div>
+   <div class="feed"><span>Dr. Ananya Rao reviewed 18 Graph Lab submissions</span><span>12m ago</span></div>
+  </div>
+  <div class="phone">
+   <div class="ph-top"><span>nexora</span><span>24d streak</span></div>
+   <div class="me"><div><b>Aarav Kulkarni</b><small>Systems &amp; DSA &rsquo;26</small></div><div class="av">AK</div></div>
+   <div class="solve"><div class="ring"><span>79%</span></div><div><b>142 / 180 Solved</b><small>Rank #2 in cohort</small></div></div>
+   <p class="next">Next session<b>Memory Ordering Review</b>Today &middot; 18:30 with Dr. Rao</p>
+   <a class="btn btn-dark sub" href="#developers">Submit Module 5</a>
+  </div>
+ </div>
+</div></div>
+
+<section class="first" id="platform"><div class="wrap">
+ <h2>One platform for the whole cohort</h2>
+ <p class="sub-h">Tracks, reviews and progress live in the same workspace, so students always know what to do next and mentors know who needs help.</p>
+ <div class="bento">
+  <div class="b b1"><div><small>Structured tracks</small><h3>Cohorts</h3><p>Run a track from the first module to the final lab, with deadlines everyone can see.</p></div><a class="btn btn-light" style="align-self:flex-start" href="#communities">See how it runs</a></div>
+  <div class="b b2"><small>Guided reviews</small><h3>Mentorship</h3><p>Mentors review submissions and leave notes right next to the code.</p></div>
+  <div class="b b3"><small>Coding growth</small><h3>Telemetry</h3><p>Follow solve rates, streaks and lab progress for every student.</p>
+   <svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 75 L40 62 L80 68 L120 45 L160 52 L200 28 L240 34 L300 8" fill="none" stroke="#6366f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="300" cy="8" r="6" fill="#111827"/></svg></div>
+ </div>
+</div></section>
+
+<!-- Added Section 1: Build Communities. Grow Together. -->
+<section id="communities-overview" style="padding-top:20px"><div class="wrap">
+ <div class="center-head">
+  <span class="eyebrow">Community Operating System</span>
+  <h2>Build Communities.<br><span class="head-accent">Grow Together.</span></h2>
+  <p class="sub-h">Everything students, mentors and community leaders need to collaborate, learn and grow within a unified digital workspace.</p>
+ </div>
+ <div class="card-grid">
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+   <h3>Cohort Management</h3>
+   <p>Create and manage structured learning communities with dedicated student batches.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
+   <h3>Mentor Collaboration</h3>
+   <p>Connect students with mentors for personalized guidance and continuous learning.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+   <h3>Learning Sessions</h3>
+   <p>Schedule live sessions, workshops, meetings and track student attendance.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+   <h3>Assignments &amp; Resources</h3>
+   <p>Distribute assignments, share learning materials and monitor submissions.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+   <h3>Student Progress</h3>
+   <p>Track participation and overall development through meaningful analytics.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+   <h3>Cohort Leaderboards</h3>
+   <p>Encourage healthy competition through rankings, achievements and milestones.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- Added Section 2: Platform Integrations -->
+<section class="integrations" id="integrations"><div class="wrap">
+ <div class="center-head">
+  <span class="eyebrow-plain">Platform Integrations</span>
+  <h2>Your developer journey. One platform.</h2>
+  <p class="sub-h">Bring your coding achievements and professional profiles together.</p>
+ </div>
+ <div class="plat-row">
+  <span class="plat-pill">GitHub</span>
+  <span class="plat-pill">LeetCode</span>
+  <span class="plat-pill">Codeforces</span>
+  <span class="plat-pill">CodeChef</span>
+  <span class="plat-pill">HackerRank</span>
+  <span class="plat-pill">GeeksforGeeks</span>
+  <span class="plat-pill">LinkedIn</span>
+ </div>
+</div></section>
+
+<!-- Added Section 3: Everything your community needs. -->
+<section id="features" style="padding-top:30px"><div class="wrap">
+ <div class="center-head">
+  <span class="eyebrow-plain">Powerful Features</span>
+  <h2>Everything your community needs.</h2>
+  <p class="sub-h">Replace fragmented tools with one connected ecosystem designed for student success.</p>
+ </div>
+ <div class="card-grid">
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+   <h3>Community Management</h3>
+   <p>Manage students, mentors, teams and communities from a unified workspace.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+   <h3>Coding Activity Tracking</h3>
+   <p>Bring coding profiles and developer achievements together in one place.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+   <h3>Competitive Leaderboards</h3>
+   <p>Encourage healthy competition through rankings, challenges and achievements.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+   <h3>Growth Analytics</h3>
+   <p>Understand student performance through meaningful insights and progress reports.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+   <h3>Mentorship &amp; Learning</h3>
+   <p>Connect students with mentors and organize structured learning programs.</p>
+  </div>
+  <div class="feat-card">
+   <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+   <h3>Events &amp; Activities</h3>
+   <p>Organize workshops, hackathons, sessions and community activities.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="communities" style="padding-top:20px"><div class="wrap">
+ <h2>How a cohort runs</h2>
+ <div class="steps">
+  <div><h3>Join a cohort</h3><p>Pick a track and see the full plan before you start.</p></div>
+  <div><h3>Solve and submit</h3><p>Finish modules and labs at your own pace, inside the deadline.</p></div>
+  <div><h3>Get a review</h3><p>A mentor reads your work and tells you what to fix.</p></div>
+  <div><h3>Track your growth</h3><p>Streaks, rank and progress update after every submission.</p></div>
+ </div>
+</div></section>
+
+<section class="dev" id="developers"><div class="wrap">
+ <div><h2>Built for people who code</h2><p class="sub-h">Submit from the platform or from your terminal. Results and review requests show up in your workspace.</p></div>
+ <pre aria-label="Example terminal session"><span class="hl">$</span> nexora submit module-5
+<span class="ok">&#10003;</span> Graph Lab: 18/18 tests passed
+<span class="ok">&#10003;</span> Streak extended to 24 days
+<span class="hl">&rarr;</span> Queued for review by Dr. Rao</pre>
+</div></section>
+
+<section class="final" id="resources"><div class="wrap"><div class="card">
+ <h2>Start your next cohort on Nexora</h2>
+ <p class="sub-h">Set up a workspace for your community, or join one that is already running.</p>
+ <div class="cta"><a class="btn btn-dark" href="#top">Get Started &rarr;</a><a class="btn btn-light" href="#platform">Explore Platform</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> Nexora</span><nav aria-label="Footer"><a href="#platform">Platform</a><a href="#communities">Communities</a><a href="#integrations">Integrations</a><a href="#features">Features</a><a href="#developers">Developers</a><a href="#resources">Resources</a></nav></div></footer>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const links=document.getElementById('links'),burger=document.getElementById('burger');
+burger.onclick=()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>{links.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-count]').forEach(el=>{
+ const end=+el.dataset.count,d=+(el.dataset.dec||0),fmt=v=>v.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+ if(reduce){el.textContent=fmt(end);return}
+ const t0=performance.now();
+ (function f(t){const p=Math.min((t-t0)/1300,1);el.textContent=fmt(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
+});
+requestAnimationFrame(()=>setTimeout(()=>{
+ document.querySelectorAll('#bars div').forEach(b=>b.style.height=b.dataset.h+'%');
+ const p=document.getElementById('prog');p.style.width=p.dataset.w+'%';
+},150));
+const grid=document.getElementById('grid'),lv=['','l2','l3'];
+for(let i=0;i<16;i++){const c=document.createElement('i');c.className=lv[Math.floor(Math.random()*3)];grid.appendChild(c)}
+if(!reduce)setInterval(()=>{grid.children[Math.floor(Math.random()*16)].className=lv[Math.floor(Math.random()*3)]},1100);
+</script>
+</body>
+</html>
